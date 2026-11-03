@@ -1,5 +1,4 @@
-﻿// Импорт
-import { switchOn, switchOff, delay, copyResult } from "/main/common.js";
+﻿import { switchOn, switchOff, delay, copyResult } from "/main/common.js";
 
 // Переход на главную страницу
 document.querySelector("button").onclick = async () => {
