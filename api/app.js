@@ -1,4 +1,4 @@
-const express = require("express");
+const express = require("express"); const path = require("path");
 const cors = require("cors");
 const db = require("./dbScript.js");
 
@@ -11,7 +11,11 @@ const corsOptions = {
 app.use(cors(corsOptions));
 app.use(express.json());
 
-const PORT = 3000;
+const root = path.join(__dirname, "..");
+app.get("/", (req, res) => res.redirect("/main/"));
+app.use(express.static(root));
+
+const PORT = 8080;
 app.listen(PORT, () => console.log("Сервер начал работу"));
 
 let tableName;
@@ -33,6 +37,8 @@ async function getRecord(req, res, data)
         tableName = getTableName(req.params.game);
         let probablyRecords = await db.execute({sql: `SELECT * FROM ${tableName} WHERE password = ?;`,
             args: [data.password.toLowerCase()]});
+        console.log(probablyRecords);
+        console.log(data.name.toLowerCase());
 
         for (let i = 0; i < probablyRecords.rows.length; i++)
         {
@@ -73,6 +79,7 @@ app.post("/api/createRecord/:game", async (req, res) =>
 app.patch("/api/editRecord/:game", async (req, res) =>
 {
     const data = req.body;
+    console.log("data: " + data);
     const record = await getRecord(req, res, data);
     if (record)
     {       
@@ -91,7 +98,7 @@ app.patch("/api/editData/:game", async (req, res) =>
     {
         await db.execute({sql: `UPDATE ${tableName} SET name = ?, password = ?
             WHERE name = ?;`,
-            args: [data.newName, data.newPassword, record.name]});
+            args: [data.newName, data.newPassword.toLowerCase(), record.name]});
         res.status(200).send("Данные обновлены");       
     }
 });
