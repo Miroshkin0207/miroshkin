@@ -18,7 +18,7 @@ export async function startSnowfall()
 
     let count = 0;
     let maximumCount = 75;
-    if (window.matchMedia(("max-width: 999px")).matches)
+    if (window.matchMedia("(max-width: 999px)").matches)
         maximumCount = 50;
 
     // Движение снежинок
