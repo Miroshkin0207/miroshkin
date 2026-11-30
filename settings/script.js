@@ -1,7 +1,7 @@
 // Импорт
-import { switchOn, switchOff, switchSetting } from "/main/common.js";
-import { openMenu, exitMenu } from "/main/common.js";
+import { switchOn, switchSetting, openMenu, exitMenu } from "/main/common.js";
 import { listExceptionsColor, listExceptionsFontFamily, listExceptionsButton } from "/main/common.js";
+import { startSnowfall, clearSnow } from "/main/snow.js";
 
 // Переход на главную страницу
 document.querySelector("button").onclick = () => back();
@@ -20,6 +20,16 @@ function deleteSpaces(str)
             newStr += str[i];
     }
     return newStr;
+}
+
+// Снег
+document.querySelectorAll(".switches")[2].onclick = () => 
+{
+    switchSetting(document.querySelectorAll(".switches")[2], document.querySelectorAll(".circles")[2], "snow");
+    if (localStorage.getItem("snow") == "false")
+        clearSnow();
+    else
+        startSnowfall();
 }
 
 // Создание цветов
@@ -361,6 +371,12 @@ if (localStorage.getItem("animationOn") == "false")
 {    
     document.querySelectorAll(".switches")[1].classList.add("switchOff");
     document.querySelectorAll(".circles")[1].classList.add("circleOff");
+}
+
+if (localStorage.getItem("snow") == "false")
+{
+    document.querySelectorAll(".switches")[2].classList.add("switchOff");
+    document.querySelectorAll(".circles")[2].classList.add("circleOff");
 }
 
 

@@ -1,16 +1,11 @@
 // Импорт
-import { switchOn, switchOff } from "/main/common.js";
+import { switchOn, getRandom} from "/main/common.js";
 
 // Переход на главную страницу
 document.querySelector("#back").onclick = () => back();
 async function back() {
     await switchOn();
     window.location.href = "/main/?dontNeedAnimation=true";
-}
-
-// Получение случайного числа
-function getRandom(min, max) {
-    return min + Math.floor(Math.random() * (max - min + 1));
 }
 
 // Показ/скрытие галочки
