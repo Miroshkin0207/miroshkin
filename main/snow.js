@@ -63,7 +63,7 @@ export async function startSnowfall()
             if (getRandom(1, 500) == 5)
                 snow.isStraightPeriod = !snow.isStraightPeriod;
 
-            if (snow.y == window.screen.height - (window.matchMedia("(max-width: 999px)").matches ? 225 : 55))
+            if (snow.y == window.screen.height - (window.matchMedia("(max-width: 999px)").matches ? 200 : 55))
                 snow.needToStop = true;
 
             // Удаление снежинок
