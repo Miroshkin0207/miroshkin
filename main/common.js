@@ -1,5 +1,10 @@
-// Заставка вначале
+import { startSnowfall } from "./snow.js";
 const bg = document.querySelector(".bg");
+if (document.querySelector("title").innerHTML != "Сайт Мирошкин")
+    switchOff();
+// Снег
+if (localStorage.getItem("snow") != "false" && document.querySelector("title").innerHTML != "Квадратик")
+    startSnowfall();
 
 // Функция для ожидания
 export function delay(time)
@@ -9,6 +14,12 @@ export function delay(time)
             resolve();
         }, time);
     });
+}
+
+// Получение случайного числа (правое число включительно)
+export function getRandom(min, max) 
+{
+    return min + Math.floor(Math.random() * (max - min + 1));
 }
 
 // Фон исчезает
@@ -28,9 +39,6 @@ export async function switchOff() {
         bg.style.display = "none";
     document.body.style.overflowY = "visible";
 }
-
-if (document.querySelector("title").innerHTML != "Сайт Мирошкин")
-    switchOff();
 
 // Фон появляется
 export async function switchOn()
@@ -184,7 +192,8 @@ document.querySelector(":root").style.setProperty("--linkHoverColor", localStora
 
 // Скопировать
 let isCopying = false;
-export async function copyResult(result) {     
+export async function copyResult(result) 
+{     
     const messageCopy = document.querySelector(".messageCopy");
     navigator.clipboard.writeText(result);
     if (!isCopying) 

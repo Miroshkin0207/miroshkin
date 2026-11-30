@@ -183,6 +183,16 @@ select {
     padding: 15px;
 }
 
+.snow {
+    background-color: White;
+    width: 5px;
+    height: 5px;
+    border-radius: 50px;
+    position: fixed;
+    top: -15px;
+    z-index: -1;
+}
+
 /* Анимации */
 @keyframes backgroundOff {
     to {

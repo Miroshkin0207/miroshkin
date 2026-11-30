@@ -1,7 +1,8 @@
-﻿import { switchOn, switchOff, delay, copyResult } from "/main/common.js";
+﻿import { switchOn, copyResult } from "/main/common.js";
 
 // Переход на главную страницу
-document.querySelector("button").onclick = async () => {
+document.querySelector("button").onclick = async () => 
+{
     await switchOn();
     window.location.href = "/main/?dontNeedAnimation=true";
 }
@@ -11,7 +12,9 @@ let output = document.querySelector(".output");
 const countButtons = 22;
 for (let i = 2; i <= countButtons; i++)
     document.getElementsByTagName("button")[i].onclick = () => inputChar(document.getElementsByTagName("button")[i]);
-function inputChar(text) {
+
+function inputChar(text) 
+{
     output.innerHTML += text.innerHTML;
 }
 

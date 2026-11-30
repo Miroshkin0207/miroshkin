@@ -48,6 +48,12 @@ input {
     font-size: 25px;
 }
 
+#snowContainer {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
 /* Элемент позади элемента выбора цвета (подстилка)*/
 .colorBg {
     background-color: transparent;
