@@ -19,7 +19,7 @@ export async function startSnowfall()
     let count = 0;
     let maximumCount = 75;
     if (window.matchMedia("(max-width: 999px)").matches)
-        maximumCount = 50;
+        maximumCount = 30;
 
     // Движение снежинок
     moveInterval = setInterval(async () =>
