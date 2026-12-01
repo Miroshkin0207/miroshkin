@@ -17,7 +17,7 @@ export async function startSnowfall()
     }, 150);
 
     let count = 0;
-    let maximumCount = 75;
+    let maximumCount = 85;
     if (window.matchMedia("(max-width: 999px)").matches)
         maximumCount = 40;
 
