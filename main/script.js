@@ -243,7 +243,11 @@ for (let i = 0; i < document.querySelector("#tools").children.length; i++)
                 window.location.href = "/encoder-text/";
                 break;
         }
-        await switchOff();
+        window.addEventListener("pageshow", event => 
+        {
+            if (event.persisted) 
+                switchOff()
+        });
     }
 }
 
@@ -262,7 +266,11 @@ for (let i = 0; i < document.querySelector("#games").children.length; i++)
                 window.location.href = "/kvadratik/main/";
                 break;
         }
-        await switchOff();
+        window.addEventListener("pageshow", event => 
+        {
+            if (event.persisted) 
+                switchOff()
+        });
     }
 }
 
@@ -278,6 +286,10 @@ for (let i = 0; i < document.querySelector("#apps").children.length; i++)
                 window.location.href = "/apps/kvadratik/";
                 break;
         }
-        await switchOff();
+        window.addEventListener("pageshow", event => 
+        {
+            if (event.persisted) 
+                switchOff()
+        });
     }  
 }

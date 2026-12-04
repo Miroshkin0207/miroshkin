@@ -22,7 +22,11 @@ document.querySelector("#back").onclick = async () =>
             break;
     }
 
-    await switchOff();
+    window.addEventListener("pageshow", event => 
+    {
+        if (event.persisted) 
+            switchOff()
+    });
 }
 
 document.querySelector("textarea").oninput = () => textInput();
