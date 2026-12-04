@@ -1,16 +1,4 @@
-import { switchOn, switchSetting, openMenu, exitMenu } from "/main/common.js";
-
-// Переход на главную страницу
-document.querySelector("#back").onclick = () => back();
-async function back() {
-    await switchOn();
-    window.location.href = "/main/?dontNeedAnimation=true";
-}
-
-// Таблица лидеров
-const leaders = [
-    {name: "Вантус 🪠", score: 275}
-];
+import { switchOn, switchOff, switchSetting, openMenu, exitMenu } from "/main/common.js";
 
 // Рекорд
 const score = localStorage.getItem("scoreKvadratik") || 0;
@@ -23,6 +11,7 @@ async function play()
     if (localStorage.getItem("animationOn") != "false")
         await switchOn();
     window.location.href = "/kvadratik/game/";
+    await switchOff();
 }
 
 // Настройки
@@ -35,6 +24,7 @@ document.getElementsByTagName("button")[3].onclick = async () =>
     if (localStorage.getItem("animationOn") != "false")
         await switchOn();
     window.location.href = "/kvadratik/aboutGame/";
+    await switchOff();
 }
 
 document.querySelectorAll(".switches")[0].onclick = () => 

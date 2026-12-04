@@ -1,11 +1,4 @@
-﻿import { switchOn, copyResult } from "/main/common.js";
-
-// Переход на главную страницу
-document.querySelector("button").onclick = async () => 
-{
-    await switchOn();
-    window.location.href = "/main/?dontNeedAnimation=true";
-}
+﻿import { copyResult } from "/main/common.js";
 
 // Ввод текста
 let output = document.querySelector(".output");

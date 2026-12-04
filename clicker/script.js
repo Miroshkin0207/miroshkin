@@ -1,11 +1,5 @@
 ﻿// Импорт
-import { switchOn, openMenu, exitMenu, showCaution } from "/main/common.js";
-// Переход на главную страницу
-document.querySelector("#back").onclick = async () => 
-{
-    await switchOn();
-    window.location.href = "/main/?dontNeedAnimation=true";
-}
+import { openMenu, exitMenu } from "/main/common.js";
 
 // Загрузка рекорда
 let total = document.querySelector("#total");

@@ -1,14 +1,7 @@
 // Импорт
-import { switchOn, switchSetting, openMenu, exitMenu } from "/main/common.js";
+import { switchSetting, openMenu, exitMenu } from "/main/common.js";
 import { listExceptionsColor, listExceptionsFontFamily, listExceptionsButton } from "/main/common.js";
 import { startSnowfall, clearSnow } from "/main/snow.js";
-
-// Переход на главную страницу
-document.querySelector("button").onclick = () => back();
-async function back() {
-    await switchOn();
-    window.location.href = "/main/?dontNeedAnimation=true";
-}
 
 // Функция для удаления пробелов в строке
 function deleteSpaces(str)
