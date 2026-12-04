@@ -239,7 +239,7 @@ for (let i = 0; i < document.querySelector("#tools").children.length; i++)
     }
 }
 
- Игры
+// Игры
 for (let i = 0; i < document.querySelector("#games").children.length; i++)
 {   
     document.querySelector("#games").children[i].onclick = async () =>
