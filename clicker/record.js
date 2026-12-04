@@ -6,7 +6,7 @@ switch (title)
     case "Кликер":
         gameTitle = "clicker";
         break;
-    case "Квадратик":
+    case "Квадратик | Главная":
         gameTitle = "kvadratik";
         break;
 }
