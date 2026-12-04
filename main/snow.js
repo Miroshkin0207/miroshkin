@@ -17,9 +17,9 @@ export async function startSnowfall()
     }, 150);
 
     let count = 0;
-    let maximumCount = 75;
-    if (matchMedia("max-width: 999px").matches)
-        maximumCount = 50;
+    let maximumCount = 125;
+    if (window.matchMedia("(max-width: 999px)").matches)
+        maximumCount = 40;
 
     // Движение снежинок
     moveInterval = setInterval(async () =>
@@ -63,7 +63,7 @@ export async function startSnowfall()
             if (getRandom(1, 500) == 5)
                 snow.isStraightPeriod = !snow.isStraightPeriod;
 
-            if (snow.y == window.screen.availHeight - 55)
+            if (snow.y == window.screen.height - (window.matchMedia("(max-width: 999px)").matches ? 200 : 100))
                 snow.needToStop = true;
 
             // Удаление снежинок
