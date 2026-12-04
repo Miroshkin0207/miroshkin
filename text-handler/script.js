@@ -5,7 +5,12 @@ import { switchOn, switchOff } from "/main/common.js";
 document.querySelector("#back").onclick = async () =>
 {
     await switchOn();
-
+    window.addEventListener("pageshow", event => 
+    {
+        if (event.persisted) 
+            switchOff()
+    });
+    
     switch (document.querySelector("textarea").value.toLowerCase())
     {
         case "metanit":
@@ -21,12 +26,6 @@ document.querySelector("#back").onclick = async () =>
             window.location.href = "/main/?dontNeedAnimation=true";
             break;
     }
-
-    window.addEventListener("pageshow", event => 
-    {
-        if (event.persisted) 
-            switchOff()
-    });
 }
 
 document.querySelector("textarea").oninput = () => textInput();
