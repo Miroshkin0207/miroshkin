@@ -196,81 +196,63 @@ function showList(tab)
         document.querySelector("header").style.zIndex = 2;
     });
 }
-/* 59  */
+
 /* Ссылки */
-document.getElementsByClassName("tabs")[3].onclick = async () => 
+async function exitMain(page)
 {
     await switchOn();
-    window.location.href = "/settings/";
-    await switchOff();
+    window.addEventListener("pageshow", event => 
+    {
+        if (event.persisted) 
+            switchOff()
+    });
+    window.location.href = `/${page}/`;
 }
-
-document.getElementsByTagName("button")[5].onclick = async () =>
-{
-    await switchOn();
-    window.location.href = "/history-of-changes/";
-    await switchOff();
-}
-
-document.getElementsByTagName("button")[6].onclick = async () =>
-{
-    await switchOn();
-    window.location.href = "/list-quotes/";
-    await switchOff();
-}
+    
+document.getElementsByClassName("tabs")[3].onclick = () => exitMain("settings");
+document.getElementsByTagName("button")[5].onclick = () => exitMain("history-of-changes");
+document.getElementsByTagName("button")[6].onclick = () => exitMain("list-quotes");
 
 // Инструменты
 for (let i = 0; i < document.querySelector("#tools").children.length; i++)
 {   
-    document.querySelector("#tools").children[i].onclick = async () =>
+    document.querySelector("#tools").children[i].onclick = () =>
     {
-        await switchOn();
         switch (i)
         {
             case 0:
-                window.location.href = "/calculator/";
+                exitMain("calculator");
                 break;
             case 1:
-                window.location.href = "/text-handler/";
+                exitMain("text-handler");
                 break;
             case 2:
-                window.location.href = "/password-generator/";
+                exitMain("password-generator");
                 break;
             case 3:
-                window.location.href = "/randomizer/";
+                exitMain("randomizer");
                 break;
             case 4:
-                window.location.href = "/encoder-text/";
+                exitMain("encoder-text");
                 break;
         }
-        window.addEventListener("pageshow", event => 
-        {
-            if (event.persisted) 
-                switchOff()
-        });
     }
 }
 
-// Игры
+ Игры
 for (let i = 0; i < document.querySelector("#games").children.length; i++)
 {   
     document.querySelector("#games").children[i].onclick = async () =>
     {
-        await switchOn();
         switch (i)
         {
             case 0:
-                window.location.href = "/clicker/";
+                exitMain("clicker");
                 break;
             case 1:
-                window.location.href = "/kvadratik/main/";
+                exitMain("kvadratik/main");
                 break;
         }
-        window.addEventListener("pageshow", event => 
-        {
-            if (event.persisted) 
-                switchOff()
-        });
     }
 }
 
@@ -279,17 +261,11 @@ for (let i = 0; i < document.querySelector("#apps").children.length; i++)
 {
     document.querySelector("#apps").children[i].onclick = async () =>
     {
-        await switchOn();
         switch (i)
         {
             case 0:
-                window.location.href = "/apps/kvadratik/";
+                exitMain("apps/kvadratik");
                 break;
         }
-        window.addEventListener("pageshow", event => 
-        {
-            if (event.persisted) 
-                switchOff()
-        });
     }  
 }
