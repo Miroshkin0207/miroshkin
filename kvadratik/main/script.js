@@ -11,7 +11,11 @@ async function play()
     if (localStorage.getItem("animationOn") != "false")
         await switchOn();
     window.location.href = "/kvadratik/game/";
-    await switchOff();
+    window.addEventListener("pageshow", event => 
+    {
+        if (event.persisted) 
+            switchOff()
+    });
 }
 
 // Настройки
@@ -24,7 +28,11 @@ document.getElementsByTagName("button")[3].onclick = async () =>
     if (localStorage.getItem("animationOn") != "false")
         await switchOn();
     window.location.href = "/kvadratik/aboutGame/";
-    await switchOff();
+    window.addEventListener("pageshow", event => 
+    {
+        if (event.persisted) 
+            switchOff()
+    });
 }
 
 document.querySelectorAll(".switches")[0].onclick = () => 

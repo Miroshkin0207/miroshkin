@@ -778,5 +778,9 @@ document.getElementsByTagName("button")[1].onclick = () => leave();
 async function leave() {
     await switchOn();
     window.location.href = "/kvadratik/main/";
-    await switchOff();
+    window.addEventListener("pageshow", event => 
+    {
+        if (event.persisted) 
+            switchOff()
+    });
 }
