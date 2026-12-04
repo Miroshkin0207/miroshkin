@@ -1,12 +1,5 @@
 // Импорт
-import { delay, switchOn, switchOff, copyResult } from "/main/common.js";
-
-// Переход на главную страницу
-document.querySelector("#back").onclick = () => back();
-async function back() {
-    await switchOn();
-    window.location.href = "/main/?dontNeedAnimation=true";
-}
+import { copyResult } from "/main/common.js";
 
 function random(min, max)
 {

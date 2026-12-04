@@ -2,8 +2,8 @@
 import { switchOn, switchOff } from "/main/common.js";
 
 // Переход на главную страницу... И не только)
-document.querySelector("#back").onclick = () => back();
-async function back() {
+document.querySelector("#back").onclick = async () =>
+{
     await switchOn();
 
     switch (document.querySelector("textarea").value.toLowerCase())
@@ -21,6 +21,8 @@ async function back() {
             window.location.href = "/main/?dontNeedAnimation=true";
             break;
     }
+
+    await switchOff();
 }
 
 document.querySelector("textarea").oninput = () => textInput();

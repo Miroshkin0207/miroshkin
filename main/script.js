@@ -6,7 +6,6 @@ const params = new URLSearchParams(window.location.search);
 const mir = document.querySelector(".mir");
 const miroshkin = document.querySelector(".miroshkin");
 let animation;
-const bg = document.querySelector(".bg");
 
 if (params.get("dontNeedAnimation") != "true" && localStorage.getItem("mainAnimation") != "false")
 { 
@@ -197,64 +196,88 @@ function showList(tab)
         document.querySelector("header").style.zIndex = 2;
     });
 }
-
+/* 59  */
 /* Ссылки */
-document.getElementsByClassName("tabs")[3].onclick = async () => {
+document.getElementsByClassName("tabs")[3].onclick = async () => 
+{
     await switchOn();
     window.location.href = "/settings/";
+    await switchOff();
 }
 
-document.getElementsByTagName("button")[5].onclick = async () => {
+document.getElementsByTagName("button")[5].onclick = async () =>
+{
     await switchOn();
     window.location.href = "/history-of-changes/";
+    await switchOff();
 }
 
-document.getElementsByTagName("button")[6].onclick = async () => {
+document.getElementsByTagName("button")[6].onclick = async () =>
+{
     await switchOn();
     window.location.href = "/list-quotes/";
+    await switchOff();
 }
 
 // Инструменты
-document.querySelector("#tools").children[0].onclick = async () => {
-    await switchOn();
-    window.location.href = "/calculator/";
+for (let i = 0; i < document.querySelector("#tools").children.length; i++)
+{   
+    document.querySelector("#tools").children[i].onclick = async () =>
+    {
+        await switchOn();
+        switch (i)
+        {
+            case 0:
+                window.location.href = "/calculator/";
+                break;
+            case 1:
+                window.location.href = "/text-handler/";
+                break;
+            case 2:
+                window.location.href = "/password-generator/";
+                break;
+            case 3:
+                window.location.href = "/randomizer/";
+                break;
+            case 4:
+                window.location.href = "/encoder-text/";
+                break;
+        }
+        await switchOff();
+    }
 }
-
-document.querySelector("#tools").children[1].onclick = async () => {
-    await switchOn();
-    window.location.href = "/text-handler/";
-}
-
-document.querySelector("#tools").children[2].onclick = async () => {
-    await switchOn();
-    window.location.href = "/password-generator/";
-}
-
-document.querySelector("#tools").children[3].onclick = async () => {
-    await switchOn();
-    window.location.href = "/randomizer/";
-}
-
-document.querySelector("#tools").children[4].onclick = async () => {
-    await switchOn();
-    window.location.href = "/encoder-text/";
-}
-
 
 // Игры
-document.querySelector("#games").children[0].onclick = async () => {
-    await switchOn();
-    window.location.href = "/clicker/";
+for (let i = 0; i < document.querySelector("#games").children.length; i++)
+{   
+    document.querySelector("#games").children[i].onclick = async () =>
+    {
+        await switchOn();
+        switch (i)
+        {
+            case 0:
+                window.location.href = "/clicker/";
+                break;
+            case 1:
+                window.location.href = "/kvadratik/main/";
+                break;
+        }
+        await switchOff();
+    }
 }
-
-document.querySelector("#games").children[1].onclick = async () => {
-    await switchOn();
-    window.location.href = "/kvadratik/main/";
-}
-
 
 // Приложения
-document.querySelector("#apps").children[0].onclick = async () => {
-    await switchOn();
-    window.location.href = "/apps/kvadratik/";
+for (let i = 0; i < document.querySelector("#apps").children.length; i++)
+{
+    document.querySelector("#apps").children[i].onclick = async () =>
+    {
+        await switchOn();
+        switch (i)
+        {
+            case 0:
+                window.location.href = "/apps/kvadratik/";
+                break;
+        }
+        await switchOff();
+    }  
 }

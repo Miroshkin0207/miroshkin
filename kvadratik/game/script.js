@@ -1,5 +1,5 @@
 // Импорт
-import { delay, switchOn } from "/main/common.js";
+import { delay, switchOn, switchOff } from "/main/common.js";
 
 // Отключение музыки:(
 if (localStorage.getItem("music") == "false")
@@ -778,4 +778,5 @@ document.getElementsByTagName("button")[1].onclick = () => leave();
 async function leave() {
     await switchOn();
     window.location.href = "/kvadratik/main/";
+    await switchOff();
 }

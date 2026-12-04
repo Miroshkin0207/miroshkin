@@ -1,7 +1,5 @@
 // Импорт
-import { back, copyResult } from "/main/common.js";
-
-document.querySelector("#back").onclick = () => back();
+import { copyResult } from "/main/common.js";
 
 // Элементы страницы
 const textarea = document.querySelector("textarea");

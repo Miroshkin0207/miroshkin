@@ -60,10 +60,14 @@ export async function switchOn()
 }
 
 // Переход на главную
-export async function back()
+if (document.querySelector("#back"))
 {
-    await switchOn();
-    window.location.href = "/main/?dontNeedAnimation=true";
+    document.querySelector("#back").onclick = async () =>
+    {
+        await switchOn();
+        window.location.href = "/main/?dontNeedAnimation=true";
+        await switchOff();
+    };
 }
 
 // Переключатели в настройках
