@@ -61,8 +61,6 @@ export async function delay(time)
     });
 }
 
-setInterval(() => console.log(listIntervals), 1000);
-
 // Снег
 if (localStorage.getItem("snow") != "false" && document.querySelector("title").innerHTML != "Квадратик")
     startSnowfall();

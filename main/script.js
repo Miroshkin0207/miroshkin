@@ -212,20 +212,19 @@ function showList(tab)
 }
 
 /* Ссылки */
-document.getElementsByClassName("tabs")[3].onclick = async () => {
-    await switchOn();
-    window.location.href = "/settings/";
+async function exitMain(page)
+{
+    await switchOn(page);
+    window.addEventListener("pageshow", event => 
+    {
+        if (event.persisted) 
+            switchOff()
+    });
 }
-
-document.getElementsByTagName("button")[5].onclick = async () => {
-    await switchOn();
-    window.location.href = "/history-of-changes/";
-}
-
-document.getElementsByTagName("button")[6].onclick = async () => {
-    await switchOn();
-    window.location.href = "/list-quotes/";
-}
+    
+document.getElementsByClassName("tabs")[3].onclick = () => exitMain("settings");
+document.getElementsByTagName("button")[5].onclick = () => exitMain("history-of-changes");
+document.getElementsByTagName("button")[6].onclick = () => exitMain("list-quotes");
 
 // Инструменты
 for (let i = 0; i < document.querySelector("#tools").children.length; i++)
@@ -271,7 +270,15 @@ for (let i = 0; i < document.querySelector("#games").children.length; i++)
 }
 
 // Приложения
-document.querySelector("#apps").children[0].onclick = async () => {
-    await switchOn();
-    window.location.href = "/apps/kvadratik/";
+for (let i = 0; i < document.querySelector("#apps").children.length; i++)
+{
+    document.querySelector("#apps").children[i].onclick = async () =>
+    {
+        switch (i)
+        {
+            case 0:
+                exitMain("apps/kvadratik");
+                break;
+        }
+    }  
 }
