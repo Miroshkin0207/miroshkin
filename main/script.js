@@ -1,40 +1,50 @@
 // Импорт
-import { switchOn, switchOff, delay } from "./common.js";
+import { switchOn, switchOff, createInterval, deleteInterval } from "./common.js";
 
 // Заставка вначале
 const params = new URLSearchParams(window.location.search);
 const mir = document.querySelector(".mir");
 const miroshkin = document.querySelector(".miroshkin");
-let animation;
 
 if (params.get("dontNeedAnimation") != "true" && localStorage.getItem("mainAnimation") != "false")
-{ 
-    mir.style.display = "inline-block"; 
-    
-    setTimeout(async () => {       
-        miroshkin.style.display = "inline-block";
+{
+    mir.style.display = "inline-block";
+    miroshkin.style.display = "inline-block";
+    mir.style.opacity = 1; 
+    miroshkin.style.opacity = 0;
 
-        var leftBorder = mir.offsetLeft - miroshkin.clientWidth / 2;
+    const startMirX = mir.offsetLeft;
+    let mirX = mir.offsetLeft;
+    const mirScale = mir.offsetWidth;
+    const startMiroshkinX = miroshkin.offsetLeft;
+    let miroshkinX = miroshkin.offsetLeft;
+    const miroshkinScale = miroshkin.offsetWidth;
+    // На сколько элементы должны отклониться от их исходного положения
+    const leftBorder = window.innerWidth / 2 - (mirScale + miroshkinScale) / 2;
+    const rightBorder = leftBorder + mirScale;
 
-        mir.style.left = mir.offsetLeft + "px";
-        miroshkin.style.left = mir.offsetLeft + "px";
-        const rightBorder = leftBorder + mir.clientWidth;
-        animation = setInterval(() => {
-            if (Number(mir.style.left.slice(0, -2)) >= leftBorder)
-                 mir.style.left = mir.offsetLeft - 1 + "px";
-            if (Number(miroshkin.style.left.slice(0, -2)) <= rightBorder)
-                miroshkin.style.left = miroshkin.offsetLeft + 1 + "px";
-        }, 1);
-        while (miroshkin.style.opacity < 1)
+    setTimeout(async () =>
+    {
+        await document.fonts.ready;
+        createInterval("startMainAnimation", 1, () =>
         {
-            miroshkin.style.opacity = Number(miroshkin.style.opacity) + 0.01;
-            await delay(7);
-        }
+            if (miroshkin.style.opacity < 1)
+                miroshkin.style.opacity = Number(miroshkin.style.opacity || 0) + 0.019;
+            if (mirX > leftBorder)
+            {
+                mirX -= 5;
+                mir.style.transform = `translateX(${mirX - startMirX}px)`;
+            }
+            if (miroshkinX < rightBorder)
+            {
+                miroshkinX += 5;        
+                miroshkin.style.transform = `translateX(${miroshkinX - startMiroshkinX}px)`;
+            }
+        });
     }, 750);
 }
 else
 {
-    document.body.style.overflowY = "visible";
     mir.remove();
     miroshkin.remove();
     switchOff();   
@@ -42,22 +52,26 @@ else
 
 // Конец анимации
 if (params.get("dontNeedAnimation") != "true" && localStorage.getItem("mainAnimation") != "false")
-{ 
-    setTimeout(async () => {
-        clearInterval(animation);
-        mir.style.opacity = 1; 
-        miroshkin.style.opacity = 1;
-        while (mir.style.opacity > 0 || miroshkin.style.opacity > 0)
+{   
+    setTimeout(() => {
+        deleteInterval("startMainAnimation");
+        createInterval("endMainAnimation", 5, () =>
         {
-            mir.style.opacity -= 0.01;
-            miroshkin.style.opacity -= 0.01;
-            await delay(5);
-        }
-        mir.remove();
-        miroshkin.remove();
-        await delay(500);
-        switchOff();
-        setTimeout(() => document.body.style.overflowY = "visible", 750);   
+            if (mir.style.opacity > 0)
+            {
+                mir.style.opacity -= 0.025;
+                miroshkin.style.opacity -= 0.025;
+            }
+            else
+            {
+                mir.remove();
+                miroshkin.remove();
+                switchOff();
+                setTimeout(() => document.body.style.overflowY = "visible", 1500);  
+                deleteInterval("endMainAnimation");
+                switchOff();
+            }             
+        });
     }, 2000);
 }
 
@@ -200,13 +214,12 @@ function showList(tab)
 /* Ссылки */
 async function exitMain(page)
 {
-    await switchOn();
+    await switchOn(page);
     window.addEventListener("pageshow", event => 
     {
         if (event.persisted) 
             switchOff()
     });
-    window.location.href = `/${page}/`;
 }
     
 document.getElementsByClassName("tabs")[3].onclick = () => exitMain("settings");
@@ -239,7 +252,7 @@ for (let i = 0; i < document.querySelector("#tools").children.length; i++)
     }
 }
 
- Игры
+// Игры
 for (let i = 0; i < document.querySelector("#games").children.length; i++)
 {   
     document.querySelector("#games").children[i].onclick = async () =>

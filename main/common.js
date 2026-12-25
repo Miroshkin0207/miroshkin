@@ -1,20 +1,71 @@
 import { startSnowfall } from "./snow.js";
-const bg = document.querySelector(".bg");
-if (document.querySelector("title").innerHTML != "Сайт Мирошкин")
-    switchOff();
-// Снег
-if (localStorage.getItem("snow") != "false" && document.querySelector("title").innerHTML != "Квадратик")
-    startSnowfall();
 
-// Функция для ожидания
-export function delay(time)
+
+// Создание временных интервалов
+class Interval
 {
-    return new Promise(resolve => {
-        setTimeout(() => {
+    static listIntervals = [];
+    name;
+    time;
+    lastTime = 0;
+    func;
+
+    constructor(name, time, func)
+    {
+        this.name = name;
+        this.time = time;
+        this.func = func;
+    }
+}
+
+export let listIntervals = Interval.listIntervals;
+function updateScreen(currentTime)
+{   
+    for (let i = 0; i < listIntervals.length; i++)
+    {
+        if (currentTime - listIntervals[i].lastTime >= listIntervals[i].time) 
+        {
+            listIntervals[i].lastTime = currentTime;
+            listIntervals[i].func();            
+        }
+    }
+    requestAnimationFrame(updateScreen);
+}
+requestAnimationFrame(updateScreen);
+
+export function createInterval(name, time, func)
+{
+    listIntervals.push(new Interval(name, time, func));
+}
+
+export function deleteInterval(name)
+{
+    for (let i = 0; i < listIntervals.length; i++)
+    {
+        if (listIntervals[i].name == name)
+        {
+            listIntervals[i] = null;
+            listIntervals.splice(i, 1);
+        }
+    };
+}
+
+export async function delay(time)
+{
+    return new Promise(resolve =>
+    {
+        setTimeout(() =>
+        {
             resolve();
         }, time);
     });
 }
+
+setInterval(() => console.log(listIntervals), 1000);
+
+// Снег
+if (localStorage.getItem("snow") != "false" && document.querySelector("title").innerHTML != "Квадратик")
+    startSnowfall();
 
 // Получение случайного числа (правое число включительно)
 export function getRandom(min, max) 
@@ -22,41 +73,57 @@ export function getRandom(min, max)
     return min + Math.floor(Math.random() * (max - min + 1));
 }
 
+const bg = document.querySelector(".bg");
+if (document.querySelector("title").innerHTML != "Сайт Мирошкин")
+    switchOff();
+
 // Фон исчезает
-export async function switchOff() {
-    document.body.style.overflowY = "hidden";
+export function switchOff() 
+{          
     if (localStorage.getItem("animationOn") != "false")
     {
-        bg.style.opacity = 1;
-        while (bg.style.opacity > 0)
+        document.body.style.overflowY = "hidden";
+        bg.style.opacity = 1; 
+        createInterval("switchOff", 1, () =>
         {
-            bg.style.opacity -= 0.02;
-            await delay(4);
-        }
-        bg.style.display = "none";
+            if (bg.style.opacity > 0)
+                bg.style.opacity -= 0.035;
+            else
+            {
+                bg.style.display = "none";
+                document.body.style.overflowY = "visible";
+                deleteInterval("switchOff");
+            }
+        });
     }
     else
+    {
         bg.style.display = "none";
-    document.body.style.overflowY = "visible";
+        deleteInterval("switchOff");
+    }
 }
 
 // Фон появляется
-export async function switchOn()
-{
-    document.body.style.overflowY = "hidden";
+export async function switchOn(link = "main/?dontNeedAnimation=true")
+{   
     if (localStorage.getItem("animationOn") != "false")
     {
+        document.body.style.overflowY = "hidden";
         bg.style.display = "inline-block";
         bg.style.opacity = 0;
-        while (bg.style.opacity < 1)
-        {
-            bg.style.opacity = Number(bg.style.opacity) + 0.02;
-            await delay(4);
-        }     
+        createInterval("switchOn", 1, () => 
+        {        
+            if (bg.style.opacity < 1)
+                bg.style.opacity = Number(bg.style.opacity) + 0.035;
+            else
+            {
+                deleteInterval("switchOn");
+                window.location.href = "/" + link + (link.includes("?") ? "" : "/");
+            }
+        });
     }
-    return new Promise(resolve => {
-        resolve();
-    });
+    else
+        window.location.href = "/" + link + (link.includes("?") ? "" : "/");
 }
 
 // Переход на главную
@@ -65,12 +132,11 @@ if (document.querySelector("#back"))
     document.querySelector("#back").onclick = async () =>
     {
         await switchOn();
-        window.location.href = "/main/?dontNeedAnimation=true";
     };
     window.addEventListener("pageshow", event => 
     {
         if (event.persisted) 
-            switchOff()
+            switchOff();
     });
 }
 
@@ -209,12 +275,19 @@ export async function copyResult(result)
         isCopying = true;    
         messageCopy.style.display = "inline-block";
         await delay(750);
-        for (messageCopy.style.opacity = 1; messageCopy.style.opacity >= 0; messageCopy.style.opacity -= 0.01) 
-            await delay(15);
-
-        messageCopy.style.display = "none";
         messageCopy.style.opacity = 1;
-        isCopying = false;
+        createInterval("turnOffMessage", 15, () =>
+        {
+            if (messageCopy.style.opacity > 0)
+                messageCopy.style.opacity -= 0.025;
+            else
+            {
+                deleteInterval("turnOffMessage");
+                messageCopy.style.display = "none";
+                messageCopy.style.opacity = 1;
+                isCopying = false;
+            }
+        });        
     }
 }
 
@@ -224,19 +297,28 @@ export async function showCaution(text, isGreen = false)
     const caution = document.querySelector(".caution");
     caution.style.display = "inline-block";
     caution.style.color = isGreen ? "Green" : "Red";
-    caution.style.opacity = 1;
-    caution.style.top = "-20%";
     document.querySelector("#cautionText").innerHTML = text;
-    while (caution.style.top != "5%")
+    let cautionY = -100;
+    createInterval("caution", 1, () =>
     {
-        caution.style.top = Number(caution.style.top.slice(0, -1)) + 1 + "%";
-        await delay(15);
-    }
+        cautionY += 5;
+        if (cautionY <= 50)
+            caution.style.transform = `translateX(-50%) translateY(${cautionY}%)`;
+        else
+            deleteInterval("caution");
+    });
+    
     await delay(1500);
-    while (caution.style.top != "-20%")
+    createInterval("cautionEnd", 1, () =>
     {
-        caution.style.top = Number(caution.style.top.slice(0, -1)) - 1 + "%";
-        await delay(15);
-    }
-    caution.style.display = "none";
+        cautionY -= 5;
+        if (cautionY >= -100)
+            caution.style.transform = `translateX(-50%) translateY(${cautionY}%)`;
+        else
+        {
+            deleteInterval("cautionEnd");
+            caution.style.display = "none";
+            caution.style.transform = "translateX(-50%) translateY(-100%)";
+        }
+    });
 }

@@ -8,9 +8,7 @@ document.querySelector(".playAndScore h4").innerHTML = `Рекорд: ${score}`;
 document.getElementsByTagName("button")[1].onclick = () => play();
 async function play()
 {
-    if (localStorage.getItem("animationOn") != "false")
-        await switchOn();
-    window.location.href = "/kvadratik/game/";
+    await switchOn("kvadratik/game");
     window.addEventListener("pageshow", event => 
     {
         if (event.persisted) 
@@ -25,9 +23,7 @@ document.getElementsByClassName("exit")[0].onclick = () => exitMenu("#settingsMe
 // Об игре
 document.getElementsByTagName("button")[3].onclick = async () =>
 {
-    if (localStorage.getItem("animationOn") != "false")
-        await switchOn();
-    window.location.href = "/kvadratik/aboutGame/";
+    await switchOn("kvadratik/aboutGame");
     window.addEventListener("pageshow", event => 
     {
         if (event.persisted) 

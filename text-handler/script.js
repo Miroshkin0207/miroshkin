@@ -4,7 +4,6 @@ import { switchOn, switchOff } from "/main/common.js";
 // Переход на главную страницу... И не только)
 document.querySelector("#back").onclick = async () =>
 {
-    await switchOn();
     window.addEventListener("pageshow", event => 
     {
         if (event.persisted) 
@@ -22,10 +21,8 @@ document.querySelector("#back").onclick = async () =>
         case "секретик":
             window.location.href = "https://ya.ru/video/preview/11719282409881555709?utm_source=copy_link&utm_medium=social&utm_campaign=share";
             break;
-        default:
-            window.location.href = "/main/?dontNeedAnimation=true";
-            break;
     }
+    await switchOn();
 }
 
 document.querySelector("textarea").oninput = () => textInput();

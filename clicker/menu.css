@@ -60,7 +60,8 @@ label {
     background-color: black;
     position: fixed;
     left: 50%;
-    transform: translateX(-50%);
+    top: 0;
+    transform: translateX(-50%) translateY(-100%);
     padding: 15px;
     border-radius: 15px;
     text-align: center;

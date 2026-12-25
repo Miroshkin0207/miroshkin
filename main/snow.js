@@ -1,9 +1,13 @@
-import { getRandom, delay } from "./common.js";
-let snowfallInterval, moveInterval, listSnows = [];
+import { getRandom, createInterval, deleteInterval, listIntervals } from "./common.js";
+let listSnows = [];
 export async function startSnowfall()
 {
     // Создание снежинок
-    snowfallInterval = setInterval(() =>
+    let count = 0;
+    let maximumCount = 125;
+    if (window.matchMedia("(max-width: 999px)").matches)
+        maximumCount = 40;
+    createInterval("snowfall", 150, () =>
     {
         if (count < maximumCount)
         {
@@ -14,37 +18,43 @@ export async function startSnowfall()
             listSnows.push(snow);
             count++;
         } 
-    }, 150);
-
-    let count = 0;
-    let maximumCount = 125;
-    if (window.matchMedia("(max-width: 999px)").matches)
-        maximumCount = 40;
+    });   
 
     // Движение снежинок
-    moveInterval = setInterval(async () =>
+    createInterval("move", 10, () =>
     {
         listSnows.forEach(snow => 
         {
             if (snow.needToStop)
             {
-                setTimeout(async () => 
+                setTimeout(() =>
                 {
-                    while (snow.element.style.height != "0px")
-                    {                      
-                        snow.element.style.width = snow.element.clientWidth - 1 + "px";
-                        snow.element.style.height = snow.element.clientHeight - 1 + "px";
-                        await delay(50);                       
-                    }
-                    snow.canMove = true;
-                    snow.needToDel = true;               
+                    let numberInterval = 1;
+                    listIntervals.forEach(i =>
+                    {
+                        if (i.name.includes("deleteSnow"))
+                            numberInterval++;
+                    });
+                    createInterval(`deleteSnow${numberInterval}`, 50, number =>
+                    {
+                        if (snow.element.style.height != "0px")
+                        {                      
+                            snow.element.style.width = snow.element.clientWidth - 1 + "px";
+                            snow.element.style.height = snow.element.clientHeight - 1 + "px";                      
+                        }
+                        else
+                        {
+                            deleteInterval(`deleteSnow${number}`);
+                            snow.needToDel = true;
+                        }                                          
+                    })              
                 }, 1500);
                 snow.canMove = false;
                 snow.needToStop = false;
                 return;
             }
 
-            if (!snow.canMove)
+            if (!snow.canMove && !snow.needToDel)
                 return;
 
             if (!snow.isStraightPeriod)
@@ -75,13 +85,18 @@ export async function startSnowfall()
                 count--;
             }
         });
-    }, 10);
+    });
 }
 
 export function clearSnow()
 {
-    clearInterval(snowfallInterval);
-    clearInterval(moveInterval);
+    deleteInterval("snowfall");
+    deleteInterval("move");
+    listIntervals.forEach(i =>
+    {
+        if (i.name.includes("deleteSnow"))
+            deleteInterval(i.name);
+    })
     listSnows = [];
     document.querySelectorAll(".snow").forEach(snow =>
     {
@@ -97,7 +112,7 @@ class Snow
         this._x = getRandom(5, window.screen.width - 5);
         this.x = this._x;
         this._y = -15;     
-        this.y = -15;        
+        this.y = this._y;        
         this.direction = getRandom(1, 2) == 1 ? "r" : "l";
         this.isStraightPeriod = getRandom(1, 2) == 1;
         this.canMove = true;
@@ -109,7 +124,7 @@ class Snow
 
     set x(value)
     {
-        this.element.style.left = this.x + "px";
+        this.element.style.transform = `translateX(${value}px) translateY(${this.y}px)`;
         this._x = value;
     }
 
@@ -117,7 +132,7 @@ class Snow
 
     set y(value)
     {
-        this.element.style.top = this.y + "px";
+        this.element.style.transform = `translateX(${this.x}px) translateY(${value}px)`;
         this._y = value;
     }
 }

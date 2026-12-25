@@ -581,8 +581,7 @@ function play()
                 bomb = null;  
             }     
         }, 250);
-    }, 3000);
-    
+    }, 3000);    
 
     // Бонусы
     spawnGains = setInterval(() => {
@@ -612,7 +611,6 @@ function play()
             }     
         }, 1000);
     }, 7500);
-
 
     // Управление на ПК
     document.addEventListener("keydown", e => {
@@ -673,13 +671,9 @@ window.addEventListener("load", function() {
     isLoad = true;
     document.querySelector(".imagesLoadContainer").remove();
     if (localStorage.getItem("countdownWithStarting") != "false")
-    {
         startCountdown();
-    }
     else
-    {
         play();
-    }
 });
 
 // Загрузка
@@ -741,9 +735,8 @@ function playAgain()
     document.querySelector(".overlay").style.display = "none";
     const len =  field.children.length;
     for (let i = 0; i < len; i++)
-    {
         field.children[0].remove();
-    }
+    
     kvadratik = document.createElement("img");
     kvadratik.src = "images/kvadratik.png";
     kvadratik.id = "kvadratik";
@@ -763,9 +756,7 @@ function playAgain()
     score.innerHTML = 0;
 
     for (let i = 4; i < document.querySelector(".menus").children.length; i++)
-    {
         document.querySelector(".menus").children[i].remove();
-    }
 
     if (localStorage.getItem("countdownWithStarting") != "false")
         startCountdown();
@@ -775,12 +766,12 @@ function playAgain()
 
 // Выход из игры
 document.getElementsByTagName("button")[1].onclick = () => leave();
-async function leave() {
-    await switchOn();
-    window.location.href = "/kvadratik/main/";
+function leave() 
+{
     window.addEventListener("pageshow", event => 
     {
         if (event.persisted) 
-            switchOff()
+            switchOff();
     });
+    switchOn("kvadratik/main");    
 }
