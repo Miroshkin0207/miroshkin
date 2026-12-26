@@ -6,7 +6,7 @@ export async function startSnowfall()
     let count = 0;
     let maximumCount = 125;
     if (window.matchMedia("(max-width: 999px)").matches)
-        maximumCount = 40;
+        maximumCount = 70;
     createInterval("snowfall", 150, () =>
     {
         if (count < maximumCount)
