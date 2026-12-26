@@ -32,10 +32,10 @@ export async function startSnowfall()
                     let numberInterval = 1;
                     listIntervals.forEach(i =>
                     {
-                        if (i.name.includes("deleteSnow"))
-                            numberInterval++;
+                        if (Number(i.name.slice(10)) > numberInterval)
+                            numberInterval = Number(i.name.slice(10));
                     });
-                    createInterval(`deleteSnow${numberInterval}`, 50, number =>
+                    createInterval(`deleteSnow${numberInterval}`, 50, numberInterval =>
                     {
                         if (snow.element.style.height != "0px")
                         {                      
@@ -44,7 +44,7 @@ export async function startSnowfall()
                         }
                         else
                         {
-                            deleteInterval(`deleteSnow${number}`);
+                            deleteInterval(`deleteSnow${numberInterval}`);
                             snow.needToDel = true;
                         }                                          
                     })              
