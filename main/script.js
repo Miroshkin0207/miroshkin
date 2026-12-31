@@ -66,13 +66,12 @@ if (params.get("dontNeedAnimation") != "true" && localStorage.getItem("mainAnima
             {
                 mir.remove();
                 miroshkin.remove();
-                switchOff();
                 setTimeout(() => document.body.style.overflowY = "visible", 1500);  
                 deleteInterval("endMainAnimation");
-                switchOff();
+                setTimeout(() => switchOff(), 500);
             }             
         });
-    }, 2500);
+    }, 2000);
 }
 
 // Цитаты
