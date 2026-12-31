@@ -68,7 +68,7 @@ if (params.get("dontNeedAnimation") != "true" && localStorage.getItem("mainAnima
                 miroshkin.remove();
                 setTimeout(() => document.body.style.overflowY = "visible", 1500);  
                 deleteInterval("endMainAnimation");
-                setTimeout(() => switchOff(), 500);
+                setTimeout(() => switchOff(), 250);
             }             
         });
     }, 2000);
