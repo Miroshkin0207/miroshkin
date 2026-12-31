@@ -5,9 +5,13 @@ export async function startSnowfall()
     // Создание снежинок
     let count = 0;
     let maximumCount = 125;
+    let createSnowPeriod = 150;
     if (window.matchMedia("(max-width: 999px)").matches)
+    {
         maximumCount = 70;
-    createInterval("snowfall", 150, () =>
+        createSnowPeriod = 250;
+    }
+    createInterval("snowfall", createSnowPeriod, () =>
     {
         if (count < maximumCount)
         {
