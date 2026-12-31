@@ -9,7 +9,7 @@ export async function startSnowfall()
     if (window.matchMedia("(max-width: 999px)").matches)
     {
         maximumCount = 70;
-        createSnowPeriod = 250;
+        createSnowPeriod = 450;
     }
     createInterval("snowfall", createSnowPeriod, () =>
     {
