@@ -72,7 +72,7 @@ if (params.get("dontNeedAnimation") != "true" && localStorage.getItem("mainAnima
                 switchOff();
             }             
         });
-    }, 2000);
+    }, 2500);
 }
 
 // Цитаты
