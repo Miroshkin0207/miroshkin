@@ -44,7 +44,13 @@ export async function startSnowfall()
                         }
                         else
                         {
-                            deleteInterval(`deleteSnow${numberInterval}`);
+                            let maximumNumberInterval = 1;
+                            listIntervals.forEach(i =>
+                            {
+                                if (i.name.includes("deleteSnow") && Number(i.name.slice(10)) >= maximumNumberInterval)
+                                    maximumNumberInterval = Number(i.name.slice(10)) + 1;
+                            });
+                            deleteInterval(`deleteSnow${maximumNumberInterval}`);
                             snow.needToDel = true;
                         }                                          
                     })              
